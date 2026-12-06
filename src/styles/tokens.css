@@ -1,0 +1,45 @@
+/* Token desain Kasir Mini — salin ke src/styles/tokens.css */
+:root {
+  /* — Identitas toko (peserta BOLEH ganti dua ini) — */
+  --warna-utama: #2563EB;        /* biru Crygle */
+  --warna-aksen: #FACC15;        /* kuning Crygle */
+
+  /* — Turunan (jangan diubah manual) — */
+  --warna-utama-muda: color-mix(in srgb, var(--warna-utama) 12%, white);
+  --warna-utama-gelap: color-mix(in srgb, var(--warna-utama) 80%, black);
+
+  /* — Netral — */
+  --bg: #F5F7FB;
+  --permukaan: #FFFFFF;
+  --teks: #0F172A;
+  --teks-redup: #64748B;
+  --garis: #E2E8F0;
+  --teks-pada-aksen: #0F172A;    /* teks di atas warna aksen */
+
+  /* — Status — */
+  --sukses: #16A34A;
+  --bahaya: #DC2626;
+  --peringatan: #D97706;
+
+  /* — Huruf — */
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ukuran-kecil: 0.875rem;
+  --ukuran-normal: 1rem;
+  --ukuran-besar: 1.25rem;
+  --ukuran-total: 2rem;          /* angka TOTAL di keranjang */
+
+  /* — Jarak & bentuk — */
+  --jarak-1: 4px;  --jarak-2: 8px;  --jarak-3: 12px;
+  --jarak-4: 16px; --jarak-6: 24px; --jarak-8: 32px;
+  --sudut: 12px;
+  --sudut-besar: 20px;
+  --bayangan: 0 2px 8px rgb(15 23 42 / 0.08);
+}
+
+[data-tema="gelap"] {           /* misi bonus B-4 */
+  --bg: #0B1220;
+  --permukaan: #111A2E;
+  --teks: #E2E8F0;
+  --teks-redup: #94A3B8;
+  --garis: #1E293B;
+}
