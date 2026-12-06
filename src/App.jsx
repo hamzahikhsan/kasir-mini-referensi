@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import toko from './config/toko.js'
-import { ambilProduk, simpanProduk } from './data/penyimpanan.js'
+import { ambilProduk, ambilTransaksi, simpanProduk, tambahTransaksi } from './data/penyimpanan.js'
+import HalamanKasir from './pages/HalamanKasir.jsx'
 import HalamanProduk from './pages/HalamanProduk.jsx'
-import KeadaanKosong from './components/KeadaanKosong.jsx'
+import HalamanRiwayat from './pages/HalamanRiwayat.jsx'
 import Toast from './components/Toast.jsx'
+import { buatTransaksi, hitungTotal } from './utils/transaksi.js'
 
 const TAB = [
   { id: 'kasir', label: 'Kasir', emoji: '🧾' },
@@ -12,8 +14,10 @@ const TAB = [
 ]
 
 export default function App() {
-  const [halamanAktif, setHalamanAktif] = useState('produk')
+  const [halamanAktif, setHalamanAktif] = useState('kasir')
   const [produk, setProduk] = useState(ambilProduk)
+  const [transaksi, setTransaksi] = useState(ambilTransaksi)
+  const [keranjang, setKeranjang] = useState([]) // disimpan di sini supaya tidak hilang saat pindah tab
   const [toast, setToast] = useState(null)
 
   // Warna toko dari config/toko.js dipasang ke variabel CSS.
@@ -24,13 +28,25 @@ export default function App() {
     document.title = `${toko.nama} · Kasir`
   }, [])
 
+  const tampilkanToast = useCallback((pesan, jenis = 'sukses') => setToast({ pesan, jenis, id: Date.now() }), [])
+  const tutupToast = useCallback(() => setToast(null), [])
+
   function ubahProduk(daftarBaru) {
     simpanProduk(daftarBaru)
     setProduk(daftarBaru)
   }
 
-  const tampilkanToast = useCallback((pesan, jenis = 'sukses') => setToast({ pesan, jenis, id: Date.now() }), [])
-  const tutupToast = useCallback(() => setToast(null), [])
+  // Mengembalikan true kalau transaksi tersimpan.
+  function simpanTransaksi(bayar) {
+    const total = hitungTotal(keranjang)
+    if (keranjang.length === 0 || bayar < total) return false
+
+    const trx = buatTransaksi({ keranjang, bayar, daftarTrx: transaksi })
+    setTransaksi(tambahTransaksi(trx))
+    setKeranjang([])
+    tampilkanToast(`Transaksi ${trx.nomor} tersimpan`)
+    return true
+  }
 
   return (
     <div className="aplikasi">
@@ -55,9 +71,11 @@ export default function App() {
       </header>
 
       <main className="isi">
-        {halamanAktif === 'kasir' && <KeadaanKosong emoji="🚧" judul="Segera hadir" keterangan="Layar kasir dibuat di malam 2." />}
+        {halamanAktif === 'kasir' && (
+          <HalamanKasir produk={produk} keranjang={keranjang} onUbahKeranjang={setKeranjang} onSimpanTransaksi={simpanTransaksi} />
+        )}
         {halamanAktif === 'produk' && <HalamanProduk produk={produk} onUbahProduk={ubahProduk} tampilkanToast={tampilkanToast} />}
-        {halamanAktif === 'riwayat' && <KeadaanKosong emoji="🚧" judul="Segera hadir" keterangan="Riwayat transaksi dibuat di malam 2." />}
+        {halamanAktif === 'riwayat' && <HalamanRiwayat transaksi={transaksi} />}
       </main>
 
       {toast && <Toast key={toast.id} pesan={toast.pesan} jenis={toast.jenis} onSelesai={tutupToast} />}

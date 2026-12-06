@@ -384,6 +384,229 @@ input:focus {
   color: white;
 }
 
+/* ——— Angka uang ——— */
+.uang {
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ——— Halaman Kasir (laptop: kiri produk ±65%, kanan keranjang ±35%) ——— */
+.kasir {
+  display: grid;
+  grid-template-columns: minmax(0, 65fr) minmax(320px, 35fr);
+  gap: var(--jarak-6);
+  align-items: start;
+}
+
+.kasir-produk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jarak-4);
+}
+
+.kolom-cari {
+  width: 100%;
+}
+
+.kasir-keranjang {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jarak-4);
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+  padding: var(--jarak-4);
+  border: 1px solid var(--garis);
+  border-radius: var(--sudut-besar);
+  background: var(--permukaan);
+  box-shadow: var(--bayangan);
+}
+
+.keranjang-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tutup-hp,
+.bar-keranjang {
+  display: none;
+}
+
+.daftar-keranjang {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.baris-keranjang {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: var(--jarak-2);
+  padding: var(--jarak-2) 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.baris-nama {
+  font-weight: 700;
+}
+
+.baris-harga {
+  font-size: var(--ukuran-kecil);
+  color: var(--teks-redup);
+}
+
+.baris-jumlah {
+  display: flex;
+  align-items: center;
+  gap: var(--jarak-2);
+  font-weight: 700;
+}
+
+.tombol-bulat {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  background: var(--permukaan);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tombol-bulat:hover {
+  border-color: var(--warna-utama);
+}
+
+.baris-hapus {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--teks-redup);
+  cursor: pointer;
+}
+
+.baris-hapus:hover {
+  color: var(--bahaya);
+}
+
+.panel-total {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jarak-3);
+  padding-top: var(--jarak-2);
+}
+
+.total-baris {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.total-angka {
+  font-size: var(--ukuran-total);
+  color: var(--warna-utama);
+}
+
+.kembalian {
+  padding: var(--jarak-2) var(--jarak-3);
+  border-radius: var(--sudut);
+  background: color-mix(in srgb, var(--sukses) 12%, transparent);
+  color: var(--sukses);
+  font-size: var(--ukuran-besar);
+}
+
+.label-bayar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jarak-1);
+  font-size: var(--ukuran-kecil);
+  font-weight: 600;
+}
+
+.label-bayar input {
+  font-size: var(--ukuran-besar);
+  font-weight: 700;
+  text-align: right;
+}
+
+.uang-cepat {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: var(--jarak-2);
+}
+
+.uang-cepat .tombol {
+  padding: 0 var(--jarak-2);
+}
+
+/* ——— Riwayat ——— */
+.daftar-riwayat {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jarak-2);
+}
+
+.baris-riwayat {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jarak-3);
+  min-height: 64px;
+  padding: var(--jarak-3) var(--jarak-4);
+  border: 1px solid var(--garis);
+  border-radius: var(--sudut);
+  background: var(--permukaan);
+  text-align: left;
+  cursor: pointer;
+}
+
+.baris-riwayat:hover {
+  border-color: var(--warna-utama);
+}
+
+.riwayat-nomor {
+  font-weight: 700;
+}
+
+.riwayat-waktu {
+  font-size: var(--ukuran-kecil);
+  color: var(--teks-redup);
+}
+
+.riwayat-kanan {
+  display: flex;
+  align-items: center;
+  gap: var(--jarak-2);
+}
+
+.tabel-item {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabel-item td {
+  padding: var(--jarak-2) 0;
+  border-bottom: 1px solid var(--garis);
+  vertical-align: top;
+}
+
+.tabel-item tfoot td {
+  font-weight: 700;
+  border-bottom: 0;
+}
+
 /* ——— Layar HP ——— */
 @media (max-width: 899px) {
   .header {
@@ -406,5 +629,56 @@ input:focus {
   .grid-produk {
     grid-template-columns: 1fr 1fr;
     gap: var(--jarak-3);
+  }
+
+  .kasir {
+    grid-template-columns: 1fr;
+    padding-bottom: 88px; /* ruang untuk bar keranjang */
+  }
+
+  .kasir-keranjang {
+    display: none;
+  }
+
+  .kasir-keranjang.terbuka {
+    position: fixed;
+    inset: auto 0 0 0;
+    top: auto;
+    z-index: 40;
+    display: flex;
+    max-height: 88vh;
+    border-radius: var(--sudut-besar) var(--sudut-besar) 0 0;
+  }
+
+  .tutup-hp {
+    display: inline-block;
+  }
+
+  .bar-keranjang {
+    position: fixed;
+    left: var(--jarak-3);
+    right: var(--jarak-3);
+    bottom: var(--jarak-3);
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--jarak-3);
+    min-height: 56px;
+    padding: 0 var(--jarak-4);
+    border: 0;
+    border-radius: var(--sudut-besar);
+    background: var(--warna-utama);
+    color: white;
+    font-weight: 700;
+    box-shadow: var(--bayangan);
+    cursor: pointer;
+  }
+
+  .bar-bayar {
+    padding: var(--jarak-1) var(--jarak-3);
+    border-radius: 999px;
+    background: var(--warna-aksen);
+    color: var(--teks-pada-aksen);
   }
 }
