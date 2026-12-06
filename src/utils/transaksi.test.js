@@ -2,7 +2,7 @@
 // Memakai node:test bawaan Node.js, jadi tidak perlu memasang paket tambahan.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buatNomorTransaksi, buatTransaksi, hitungKembalian, hitungTotal } from './transaksi.js'
+import { buatNomorTransaksi, buatTransaksi, hitungKembalian, hitungTotal, kurangiStok, ringkasanHarian } from './transaksi.js'
 import { formatRupiah } from './rupiah.js'
 
 const keranjang = [
@@ -50,4 +50,32 @@ test('formatRupiah', () => {
   assert.equal(formatRupiah(12500), 'Rp 12.500')
   assert.equal(formatRupiah(0), 'Rp 0')
   assert.equal(formatRupiah(-2000), '-Rp 2.000')
+})
+
+test('B-5: ringkasan harian mengabaikan transaksi dibatalkan & hari lain', () => {
+  const tgl = new Date(2026, 11, 27, 20, 0)
+  const daftar = [
+    { status: 'selesai', waktu: new Date(2026, 11, 27, 19, 0).toISOString(), total: 11000, item: [{ nama: 'Indomie Goreng', jumlah: 2 }, { nama: 'Es Teh Manis', jumlah: 1 }] },
+    { status: 'selesai', waktu: new Date(2026, 11, 27, 19, 30).toISOString(), total: 4000, item: [{ nama: 'Es Teh Manis', jumlah: 1 }] },
+    { status: 'dibatalkan', waktu: new Date(2026, 11, 27, 19, 40).toISOString(), total: 99000, item: [{ nama: 'Nasi Ayam', jumlah: 9 }] },
+    { status: 'selesai', waktu: new Date(2026, 11, 26, 19, 0).toISOString(), total: 5000, item: [{ nama: 'Kopi Susu', jumlah: 1 }] },
+  ]
+  const r = ringkasanHarian(daftar, tgl)
+  assert.equal(r.jumlahTransaksi, 2)
+  assert.equal(r.totalPenjualan, 15000)
+  assert.equal(r.terlaris.jumlah, 2)
+})
+
+test('B-1: stok berkurang, tidak negatif, null tetap null', () => {
+  const produk = [
+    { id: 'p_1', stok: 5 },
+    { id: 'p_2', stok: 1 },
+    { id: 'p_3', stok: null },
+  ]
+  const hasil = kurangiStok(produk, [
+    { produkId: 'p_1', jumlah: 2 },
+    { produkId: 'p_2', jumlah: 3 },
+    { produkId: 'p_3', jumlah: 1 },
+  ])
+  assert.deepEqual(hasil.map((p) => p.stok), [3, 0, null])
 })

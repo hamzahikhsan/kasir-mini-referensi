@@ -126,6 +126,7 @@ select {
   border: 1px solid transparent;
   border-radius: var(--sudut);
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   transition: transform 0.08s, background 0.15s;
 }
@@ -458,6 +459,7 @@ input:focus {
 }
 
 .baris-harga {
+  white-space: nowrap;
   font-size: var(--ukuran-kecil);
   color: var(--teks-redup);
 }
@@ -605,6 +607,114 @@ input:focus {
 .tabel-item tfoot td {
   font-weight: 700;
   border-bottom: 0;
+}
+
+/* ——— Bonus B-1: stok ——— */
+.kartu-badge {
+  position: absolute;
+  top: var(--jarak-2);
+  right: var(--jarak-2);
+}
+
+.kartu-kosong {
+  opacity: 0.55;
+}
+
+.kartu-klik:disabled {
+  cursor: not-allowed;
+}
+
+/* ——— Bonus B-4: tombol mode gelap ——— */
+.tombol-tema {
+  width: 44px;
+  height: 44px;
+  margin-left: var(--jarak-2);
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.15);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* ——— Bonus B-5: ringkasan hari ini ——— */
+.ringkasan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--jarak-3);
+  margin-bottom: var(--jarak-4);
+}
+
+.ringkasan-kotak {
+  padding: var(--jarak-4);
+  border: 1px solid var(--garis);
+  border-radius: var(--sudut);
+  background: var(--permukaan);
+}
+
+.ringkasan-label {
+  font-size: var(--ukuran-kecil);
+  color: var(--teks-redup);
+}
+
+.ringkasan-angka {
+  font-size: var(--ukuran-besar);
+  font-weight: 800;
+}
+
+/* ——— Bonus B-3: struk ——— */
+.struk {
+  padding: var(--jarak-4);
+  border: 1px dashed var(--garis);
+  border-radius: var(--jarak-1);
+  background: var(--permukaan);
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: var(--ukuran-kecil);
+  line-height: 1.5;
+}
+
+.struk-tengah {
+  text-align: center;
+}
+
+.struk-toko {
+  font-weight: 800;
+  font-size: var(--ukuran-normal);
+}
+
+.struk-garis {
+  margin: var(--jarak-2) 0;
+  border-top: 1px dashed var(--teks-redup);
+}
+
+.struk-baris {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--jarak-2);
+}
+
+.struk-tebal {
+  font-weight: 800;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #struk-cetak,
+  #struk-cetak * {
+    visibility: visible;
+  }
+
+  #struk-cetak {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 58mm;
+    border: 0;
+    color: black;
+    background: white;
+  }
 }
 
 /* ——— Layar HP ——— */

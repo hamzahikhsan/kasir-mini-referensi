@@ -4,7 +4,7 @@ import KeadaanKosong from '../components/KeadaanKosong.jsx'
 import Modal from '../components/Modal.jsx'
 import Tombol from '../components/Tombol.jsx'
 
-const FORM_KOSONG = { nama: '', harga: '', kategori: '', emoji: '' }
+const FORM_KOSONG = { nama: '', harga: '', kategori: '', emoji: '', stok: '' }
 
 export default function HalamanProduk({ produk, onUbahProduk, tampilkanToast }) {
   const [form, setForm] = useState(null) // null = modal tertutup
@@ -19,7 +19,7 @@ export default function HalamanProduk({ produk, onUbahProduk, tampilkanToast }) 
   }
 
   function bukaUbah(p) {
-    setForm({ nama: p.nama, harga: String(p.harga), kategori: p.kategori || '', emoji: p.emoji || '' })
+    setForm({ nama: p.nama, harga: String(p.harga), kategori: p.kategori || '', emoji: p.emoji || '', stok: p.stok == null ? '' : String(p.stok) })
     setIdDiubah(p.id)
     setPesanError('')
   }
@@ -35,13 +35,17 @@ export default function HalamanProduk({ produk, onUbahProduk, tampilkanToast }) 
     if (!nama) return setPesanError('Nama produk belum diisi.')
     if (!Number.isInteger(harga) || harga <= 0) return setPesanError('Harga harus angka bulat lebih dari 0, contoh 3500.')
 
-    const data = { nama, harga, kategori: form.kategori.trim() || 'Lainnya', emoji: form.emoji.trim() || '📦' }
+    const stokTeks = form.stok.trim()
+    const stok = stokTeks === '' ? null : Number(stokTeks)
+    if (stok !== null && (!Number.isInteger(stok) || stok < 0)) return setPesanError('Stok harus angka bulat 0 atau lebih, atau dikosongkan.')
+
+    const data = { nama, harga, kategori: form.kategori.trim() || 'Lainnya', emoji: form.emoji.trim() || '📦', stok }
 
     if (idDiubah) {
       onUbahProduk(produk.map((p) => (p.id === idDiubah ? { ...p, ...data } : p)))
       tampilkanToast(`${nama} berhasil diubah`)
     } else {
-      onUbahProduk([...produk, { id: `p_${Date.now()}`, ...data, stok: null }])
+      onUbahProduk([...produk, { id: `p_${Date.now()}`, ...data }])
       tampilkanToast(`${nama} berhasil ditambahkan`)
     }
     setForm(null)
@@ -102,6 +106,10 @@ export default function HalamanProduk({ produk, onUbahProduk, tampilkanToast }) 
                 <input value={form.emoji} onChange={(e) => setForm({ ...form, emoji: e.target.value })} placeholder="🍜" />
               </label>
             </div>
+            <label>
+              Stok (kosongkan kalau tidak dihitung)
+              <input type="number" inputMode="numeric" min="0" step="1" value={form.stok} onChange={(e) => setForm({ ...form, stok: e.target.value })} placeholder="20" />
+            </label>
             {pesanError && <p className="pesan-error">{pesanError}</p>}
             <div className="form-aksi">
               <Tombol varian="sekunder" onClick={tutupForm}>Batal</Tombol>

@@ -54,3 +54,30 @@ export function buatTransaksi({ keranjang, bayar, daftarTrx, waktu = new Date(),
     status: 'selesai',
   }
 }
+
+// Bonus B-5: ringkasan penjualan pada tanggal tertentu (transaksi dibatalkan tidak dihitung).
+export function ringkasanHarian(daftarTrx, tanggal = new Date()) {
+  const hari = tanggalPendek(tanggal)
+  const hariIni = daftarTrx.filter((t) => t.status !== 'dibatalkan' && tanggalPendek(new Date(t.waktu)) === hari)
+  const perProduk = {}
+  hariIni.forEach((t) =>
+    t.item.forEach((i) => {
+      perProduk[i.nama] = (perProduk[i.nama] || 0) + i.jumlah
+    }),
+  )
+  const terlaris = Object.entries(perProduk).sort((a, b) => b[1] - a[1])[0]
+  return {
+    jumlahTransaksi: hariIni.length,
+    totalPenjualan: hariIni.reduce((n, t) => n + t.total, 0),
+    terlaris: terlaris ? { nama: terlaris[0], jumlah: terlaris[1] } : null,
+  }
+}
+
+// Bonus B-1: kurangi stok sesuai isi keranjang. Stok null = tidak dihitung.
+export function kurangiStok(daftarProduk, keranjang) {
+  return daftarProduk.map((p) => {
+    const item = keranjang.find((i) => i.produkId === p.id)
+    if (!item || p.stok == null) return p
+    return { ...p, stok: Math.max(0, p.stok - item.jumlah) }
+  })
+}

@@ -2,15 +2,35 @@ import { useState } from 'react'
 import Badge from '../components/Badge.jsx'
 import KeadaanKosong from '../components/KeadaanKosong.jsx'
 import Modal from '../components/Modal.jsx'
+import Struk from '../components/Struk.jsx'
+import Tombol from '../components/Tombol.jsx'
 import { formatRupiah, formatWaktu } from '../utils/rupiah.js'
+import { ringkasanHarian } from '../utils/transaksi.js'
 
 export default function HalamanRiwayat({ transaksi }) {
   const [dipilih, setDipilih] = useState(null)
+  const ringkasan = ringkasanHarian(transaksi)
 
   return (
     <section className="halaman">
       <div className="halaman-kepala">
         <h1>Riwayat</h1>
+      </div>
+
+      {/* Bonus B-5: ringkasan hari ini */}
+      <div className="ringkasan">
+        <div className="ringkasan-kotak">
+          <div className="ringkasan-label">Transaksi hari ini</div>
+          <div className="ringkasan-angka">{ringkasan.jumlahTransaksi}</div>
+        </div>
+        <div className="ringkasan-kotak">
+          <div className="ringkasan-label">Penjualan hari ini</div>
+          <div className="ringkasan-angka">{formatRupiah(ringkasan.totalPenjualan)}</div>
+        </div>
+        <div className="ringkasan-kotak">
+          <div className="ringkasan-label">Terlaris</div>
+          <div className="ringkasan-angka">{ringkasan.terlaris ? `${ringkasan.terlaris.nama} (${ringkasan.terlaris.jumlah})` : '—'}</div>
+        </div>
       </div>
 
       {transaksi.length === 0 ? (
@@ -37,26 +57,12 @@ export default function HalamanRiwayat({ transaksi }) {
       )}
 
       {dipilih && (
-        <Modal judul={dipilih.nomor} onTutup={() => setDipilih(null)}>
-          <p className="riwayat-waktu">{formatWaktu(dipilih.waktu)}</p>
-          <table className="tabel-item">
-            <tbody>
-              {dipilih.item.map((i) => (
-                <tr key={i.produkId}>
-                  <td>
-                    {i.nama}
-                    <div className="riwayat-waktu">{i.jumlah} × {formatRupiah(i.harga)}</div>
-                  </td>
-                  <td className="uang">{formatRupiah(i.subtotal)}</td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr><td>Total</td><td className="uang">{formatRupiah(dipilih.total)}</td></tr>
-              <tr><td>Bayar ({dipilih.metode})</td><td className="uang">{formatRupiah(dipilih.bayar)}</td></tr>
-              <tr><td>Kembalian</td><td className="uang">{formatRupiah(dipilih.kembalian)}</td></tr>
-            </tfoot>
-          </table>
+        <Modal judul="Detail transaksi" onTutup={() => setDipilih(null)}>
+          <Struk trx={dipilih} />
+          <div className="form-aksi">
+            <Tombol varian="sekunder" onClick={() => setDipilih(null)}>Tutup</Tombol>
+            <Tombol onClick={() => window.print()}>🖨️ Cetak struk</Tombol>
+          </div>
         </Modal>
       )}
     </section>
